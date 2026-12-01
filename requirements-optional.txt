@@ -1,0 +1,6 @@
+# Optional tree boosting models
+xgboost>=2.0
+lightgbm>=4.0
+
+# Optional 1D CNN model
+tensorflow>=2.12,<2.17
