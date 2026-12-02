@@ -1,72 +1,263 @@
-# CardioDetect AI – Heart Disease Detection Using Machine Learning
+﻿# ❤️ CardioDetect AI
 
-A Streamlit academic prototype implementing a tabular heart-disease classification workflow.
+### Intelligent Heart Disease Detection & Healthcare Analytics
 
-## Features
-- Account registration and sign-in (SQLite, salted PBKDF2 password hashes)
-- CSV upload and target-column selection
-- Duplicate removal, missing-value imputation, numeric scaling and categorical encoding
-- Stratified 80/20 train/test split
-- Logistic Regression, KNN, Decision Tree, Random Forest, SVM, Naive Bayes, Gradient Boosting and Extra Trees
-- XGBoost and LightGBM when installed
-- 1D CNN using TensorFlow/Keras
-- Optional Random Forest GridSearchCV
-- Accuracy, precision, recall, F1-score, specificity (true-negative rate), ROC-AUC, ROC curves, confusion matrices and permutation feature importance
-- Patient prediction form, prediction history, CSV exports and downloadable PDF report
-- Dark Midnight Navy + Teal interface, dataset quality summary and model-performance visualizations
+An interactive machine-learning application for experimental heart disease classification, model evaluation, dataset analysis, and prediction workflows.
 
-## Setup (Windows PowerShell)
-1. Install Python 3.12 (recommended for this setup) or a compatible Python version.
-2. Open this project folder in VS Code.
-3. Open Terminal > New Terminal.
-4. Create and activate a virtual environment:
+CardioDetect AI brings multiple machine-learning algorithms together in a unified dashboard, allowing users to prepare datasets, train models, compare performance, and explore predictions through an intuitive interface.
+
+> **Academic Research Prototype — Not for Clinical Use**
+
+---
+
+## 📸 Application Screenshots
+
+### 1. Project Overview
+![CardioDetect AI Overview](ss/01-overview.png)
+
+### 2. Dataset Inspection
+![Dataset Inspection](ss/02-dataset-inspection.png)
+
+### 3. Machine Learning Model Comparison
+![Model Comparison](ss/03-model-comparison.png)
+
+### 4. ROC Curve Analysis
+![ROC Analysis](ss/04-roc-analysis.png)
+
+### 5. Feature Importance Analysis
+![Feature Importance](ss/05-feature-importance.png)
+
+### 6. Prediction Input Interface
+![Prediction Input](ss/06-prediction-input.png)
+
+### 7. Prediction Result
+![Prediction Result](ss/07-prediction-result.png)
+
+### 8. About CardioDetect AI
+![About CardioDetect AI](ss/08-about-cardiodetect.png)
+
+### 9. Project Details
+![Project Details](ss/09-about-cardiodetect-details.png)
+
+---
+
+
+## 🚀 Key Features
+
+### User Authentication
+- User registration and login.
+- SQLite-based account management.
+- Salted PBKDF2-HMAC-SHA256 password hashing.
+
+### Dataset Management
+- Upload custom CSV datasets.
+- Select the target column.
+- Inspect dataset quality.
+- Handle missing values and duplicate records.
+- Numeric feature scaling and categorical encoding.
+- Stratified 80/20 training and testing split where possible.
+
+### Machine Learning Models
+
+Supports up to 11 algorithms, depending on installed packages:
+
+| Category | Algorithms |
+|---|---|
+| Conventional ML | Logistic Regression, KNN, Decision Tree, Random Forest |
+| Classification | SVM, Naive Bayes, Gradient Boosting, Extra Trees |
+| Optional Boosting | XGBoost, LightGBM |
+| Deep Learning | 1D CNN using TensorFlow/Keras |
+
+Additional functionality:
+- Optional Random Forest hyperparameter tuning using GridSearchCV.
+- Model comparison using held-out test data.
+
+### Model Evaluation & Explainability
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Specificity
+- ROC-AUC
+- ROC curve visualization
+- Confusion matrices
+- Permutation feature importance
+
+### Prediction & Reporting
+- Interactive prediction interface.
+- Saved prediction history.
+- CSV export.
+- Downloadable PDF reports.
+
+### User Interface
+- Midnight Navy and Teal visual theme.
+- Interactive dashboard.
+- Dataset quality summaries.
+- Model performance visualizations.
+- Dedicated project information section.
+
+---
+
+## 🛠️ Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Programming Language | Python |
+| Frontend / Dashboard | Streamlit |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn |
+| Deep Learning | TensorFlow, Keras |
+| Boosting Algorithms | XGBoost, LightGBM |
+| Visualization | Matplotlib |
+| Database | SQLite |
+| PDF Reporting | ReportLab |
+| Authentication | PBKDF2-HMAC-SHA256 |
+
+---
+
+## ⚙️ Installation & Setup
+
+### Prerequisites
+- Python 3.12 recommended for this setup.
+- Visual Studio Code.
+- Git (optional).
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Ujwal-2222/CardioDetect-AI.git
+cd CardioDetect-AI
+```
+
+Alternatively, download the repository as a ZIP and extract it.
+
+### 2. Create a virtual environment
+
+For Windows PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv
+```
+
+### 3. Activate the environment
+
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks activation, run:
+If PowerShell blocks activation:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-5. Install dependencies:
+### 4. Install core dependencies
 
 ```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
-# Optional: install XGBoost, LightGBM and TensorFlow (1D CNN)
+
+### 5. Install optional dependencies
+
+To enable XGBoost, LightGBM, and the TensorFlow-based 1D CNN:
+
+```powershell
 pip install -r requirements-optional.txt
+```
 
-TensorFlow and the boosting libraries can take time to install. If TensorFlow installation fails on your machine, remove its line from `requirements.txt` and install the remaining packages; all conventional ML models still work, but the CNN will be unavailable.
+These packages are optional. The conventional machine-learning workflow can run without them.
 
-6. Start the application:
+### 6. Run the application
 
 ```powershell
 streamlit run app.py
 ```
 
-The browser opens the app. Create an account, sign in, go to **Train models**, upload your dataset, select the label column and train.
+The application will open in your browser.
 
-## Dataset format
-- One row per patient/record.
-- One column must be the target label.
-- Target should encode 0 = no disease and 1 = disease. The code also converts numeric UCI-style labels where 0 = absent and values above 0 = present.
-- Other columns are used as input features. Numeric and categorical columns are both supported.
-- Do not include patient names, phone numbers, addresses or other personally identifying information.
-- The dataset used for training must have a clear data dictionary and a known target definition.
+Register an account or sign in, navigate to **Train models**, upload a labelled CSV dataset or use the synthetic demonstration dataset, select the target column, and start training.
 
-## Synthetic demo dataset
-The app can generate a synthetic dataset to demonstrate the workflow without downloading data. It is **not real clinical data** and its scores are not evidence of medical performance. Do not use it in your report as a real dataset or claim its accuracy represents real-world performance.
+---
 
-## Important project/documentation notes
-The PDF title mentions CNN, while the body describes tabular clinical data and multiple conventional ML classifiers. This implementation includes a 1D CNN over the preprocessed tabular feature vector alongside the classifiers. CNN results are shown only if TensorFlow is installed and training succeeds.
+## 📁 Project Structure
 
-The document mentions a `QuantumPatternFeature` and a Kaggle "Heart detection Quantum Dataset" but does not provide a downloadable dataset, feature definition, schema or data dictionary. This app does not invent that feature. If the supplied dataset contains it, it is treated as an ordinary feature column. Confirm the actual dataset and column meaning with your guide.
+```text
+CardioDetect-AI/
+│
+├── app.py
+├── auth.py
+├── ml_pipeline.py
+│
+├── requirements.txt
+├── requirements-optional.txt
+│
+├── synthetic_demo_data_NOT_REAL_PATIENTS.csv
+│
+├── README.md
+├── PROJECT_NOTES.md
+├── .gitignore
+│
+└── ss/
+    ├── 01-overview.png
+    ├── 02-dataset-inspection.png
+    ├── 03-model-comparison.png
+    ├── 04-roc-analysis.png
+    ├── 05-feature-importance.png
+    ├── 06-prediction-input.png
+    ├── 07-prediction-result.png
+    ├── 08-about-cardiodetect.png
+    └── 09-about-cardiodetect-details.png
+```
 
-## Limitations and safety
-This is an educational demonstration, not a medical device. It has not been clinically validated, calibrated or externally tested. A positive or negative output is not a diagnosis and must not guide treatment. Real-world use would require clinical validation, representative data, privacy/security review and qualified medical oversight.
+---
+
+## 📊 Dataset Requirements
+
+The application supports labelled CSV datasets.
+
+- Each row should represent one record.
+- One column must contain the target label.
+- Target values should represent 0 = no disease and 1 = disease.
+- Numeric and categorical input features are supported.
+- Numeric UCI-style target labels are also converted according to the application's target-handling logic.
+
+**Data privacy:** Do not upload patient names, phone numbers, addresses, or other personally identifiable information.
+
+The dataset should have a clear data dictionary and a well-defined target variable.
+
+---
+
+## 🧪 Synthetic Demonstration Dataset
+
+CardioDetect AI includes a synthetic demonstration dataset so users can explore the application's workflow without requiring real patient records.
+
+**Important:** This dataset does not contain real clinical observations. Its model scores demonstrate application functionality only. They must not be interpreted or reported as evidence of real-world medical accuracy.
+
+---
+
+## ⚠️ Limitations & Responsible Use
+
+- This project is an academic and educational prototype.
+- It has not been clinically validated or externally tested.
+- Model performance depends on dataset quality, sample size, class balance, and preprocessing.
+- A positive or negative prediction is not a medical diagnosis.
+- Predictions must never be used to make treatment decisions.
+- Real-world healthcare deployment would require representative clinical data, independent validation, privacy and security assessments, and qualified medical oversight.
+
+**CardioDetect AI is not a medical device.**
+
+---
+
+## 👨‍💻 Author
+
+**Aakanti Ujwal Kumar**
+
+Project: CardioDetect AI — Heart Disease Detection Using Machine Learning
+
+---
+
+## 📄 License
+
+No license has currently been specified for this repository. All rights are reserved by the repository owner unless a license is added.
